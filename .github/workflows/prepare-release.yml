@@ -41,7 +41,7 @@ concurrency:
 jobs:
   prepare:
     name: Bump, commit and tag
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     # Holds the App's private key: give it required reviewers and limit it to the default branch.
     environment: release-prep
     permissions:

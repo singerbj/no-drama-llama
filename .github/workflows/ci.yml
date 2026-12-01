@@ -56,7 +56,7 @@ jobs:
 
   ui:
     name: UI checks (audit, oxfmt, oxlint, typecheck, vitest, build)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     defaults:
       run:
         working-directory: ui
@@ -310,7 +310,7 @@ jobs:
 
   release-scripts:
     name: Release scripts (node --test)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -324,7 +324,7 @@ jobs:
 
   rust-audit:
     name: Dependency advisories
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -339,7 +339,7 @@ jobs:
     name: CI success
     if: always()
     needs: [rust-lint, ui, rust-test, rust-build, install-e2e, setup-window-e2e, release-scripts, rust-audit]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: All jobs passed
         env:
